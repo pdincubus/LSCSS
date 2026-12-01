@@ -6,8 +6,12 @@
 .hub-grid {
     display: grid;
     gap: var(--space-m);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: repeat(var(--track-repeat, auto-fill), minmax(min(100%, 18rem), 1fr));
     margin-block-end: var(--space-l);
+}
+
+.hub-grid--fit {
+    --track-repeat: auto-fit;
 }
 
 .hub-card {
@@ -38,17 +42,15 @@
     text-decoration: none;
 }
 
-/*
- * Title and CTA wear a visible underline at rest so the card reads as a real
- * link before interaction. Hover and focus shift colour and thicken the line
- * so the state change is not colour-only.
- */
-.hub-card > .title {
+.hub-card > :where(.link, .stack) > .title {
     margin: 0;
     color: var(--c-heading);
     font-size: var(--fs-m);
     font-weight: var(--fw-semibold);
     line-height: var(--lh-s);
+}
+
+.hub-card > .link > .title {
     text-decoration: underline;
     text-decoration-color: var(--c-link);
     text-decoration-thickness: 1px;
@@ -64,7 +66,7 @@
     text-decoration-thickness: 3px;
 }
 
-.hub-card > .body {
+.hub-card > :where(.link, .stack) > .body {
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
@@ -73,7 +75,7 @@
     line-height: var(--lh-l);
 }
 
-.hub-card > .body > p {
+.hub-card .body > p {
     margin: 0;
     max-inline-size: none;
 }
@@ -96,4 +98,10 @@
 .hub-card > .link:focus-visible .cta {
     color: var(--c-link-hover);
     text-decoration-thickness: 3px;
+}
+
+@media (--reduced-motion) {
+    .hub-card {
+        --transition-s: 0s;
+    }
 }

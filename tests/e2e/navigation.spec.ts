@@ -21,7 +21,7 @@ test('primary navigation opens documentation and breadcrumbs return home', async
 
     await expect(page).toHaveURL('/');
     await expect(page.getByRole('heading', {
-        name: 'CSS architecture that stays calm under pressure',
+        name: 'Organise shared CSS with cascade layers',
         exact: true
     })).toBeVisible();
 });
@@ -52,6 +52,21 @@ test('mobile submenus support keyboard opening and Escape returns focus', async 
     await expect(submenu).toHaveAttribute('aria-expanded', 'false');
     await expect(primary).toBeHidden();
     await expect(menu).toBeFocused();
+});
+
+test('guide cards identify linked titles and keep static headings plain', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/writing/guides/');
+
+    const link = page.locator('.hub-card > .link').first();
+    const title = link.getByRole('heading');
+    const staticTitle = page.locator('.hub-card--static').first().getByRole('heading');
+
+    await expect(title).toHaveCSS('text-decoration-line', 'underline');
+    await expect(staticTitle).toHaveCSS('text-decoration-line', 'none');
+    await link.focus();
+    await expect(title).toHaveCSS('transition-duration', /^0s(?:, 0s)*$/);
+    await expect(title).toHaveCSS('text-decoration-thickness', '3px');
 });
 
 test.describe('without JavaScript', () => {
