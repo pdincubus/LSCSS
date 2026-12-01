@@ -14,20 +14,20 @@
         "preview": "astro preview"
     },
     "dependencies": {
-        "@astrojs/mdx": "^8.1.2",
-        "astro": "^7.4.4",
+        "@astrojs/mdx": "^8.1.6",
+        "astro": "^7.4.13",
         "prismjs": "^1.30.0"
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
-        "@astrojs/sitemap": "^3.7.4",
-        "@playwright/test": "1.64.1",
+        "@astrojs/sitemap": "^3.7.6",
+        "@playwright/test": "1.65.1",
         "@resvg/resvg-js": "^2.6.2",
         "@types/prismjs": "^1.26.6",
-        "fontkit": "^2.0.4",
+        "fontkit": "^3.0.0",
         "pagefind": "^1.6.0",
-        "postcss-custom-media": "^12.0.3",
-        "postcss-preset-env": "^11.6.2",
+        "postcss-custom-media": "^12.0.4",
+        "postcss-preset-env": "^11.6.3",
         "postcss-sort-media-queries": "^6.7.1",
         "typescript": "^6.0.3"
     }
