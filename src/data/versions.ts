@@ -21,9 +21,25 @@ export interface LscssVersion {
 
 export const versions: LscssVersion[] = [
     {
+        version: '1.1.5',
+        label: '1.1.5',
+        status: 'current',
+        href: '/versions/',
+        description:
+            'The new LSCSS logo uses three nested Ls to represent cascade layers. The homepage now explains how those layers work together.',
+        releasedAt: '2026-12-08',
+        changed: [
+            'Rewrote the homepage introduction to show how to change a card title without affecting other headings on the site.',
+            'Underlined linked card titles so you can tell which cards open another page. The underline thickens on hover and keyboard focus.',
+            'Added the logo to the header, footer, browser tab, Apple touch icon and default social sharing image.',
+            'Fixed horizontal scrolling in the release history on narrow screens and stopped homepage buttons moving on hover when reduced motion is enabled.',
+            'Updated Astro to include security fixes and refreshed the tools used to build and test the site.'
+        ]
+    },
+    {
         version: '1.1.4',
         label: '1.1.4',
-        status: 'current',
+        status: 'archived',
         href: '/versions/',
         description:
             'Updated native CSS guidance for scroll-driven animations, customisable selects and typed arithmetic, with new checks for rendered HTML and component ownership.',

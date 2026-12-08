@@ -19,3 +19,11 @@
         color: hsl(322 100% 66%);
     }
 }
+
+/* Media queries are sorted at build time, so the variant must win in either order. */
+.eyebrow.eyebrow--quiet {
+    color: var(--c-text-muted);
+    font-weight: var(--fw-medium);
+    letter-spacing: normal;
+    text-transform: none;
+}

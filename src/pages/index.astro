@@ -9,16 +9,15 @@ import HubCard from '../components/HubCard.astro';
 >
     <main class="page-shell">
         <section class="site-hero">
-            <p class="eyebrow">Layered Semantic CSS</p>
+            <p class="eyebrow eyebrow--quiet">Layered semantic CSS</p>
 
             <h1>
-                CSS architecture that stays calm under pressure
+                Organise shared CSS with cascade layers
             </h1>
 
             <p class="intro">
-                A practical front-end methodology for teams tired of specificity
-                wars, fragile overrides, utility soup, and shared stylesheets
-                that are difficult to maintain.
+                Use <code>@layer</code> to set the order of your styles.
+                Name components by purpose so your team knows where to make a change.
             </p>
 
             <div class="hero-actions">
@@ -29,20 +28,13 @@ import HubCard from '../components/HubCard.astro';
 
         <section class="content-block">
             <h2>
-                The shortest explanation
+                How LSCSS works
             </h2>
 
             <p>
-                LSCSS means Layered Semantic CSS.
-            </p>
-
-            <p>
-                The goal is not clever CSS. The goal is calm CSS.
-            </p>
-
-            <p>
-                Good CSS should feel boring, predictable, and safe to change.
-                If nobody is afraid to touch it, the architecture is probably working.
+                For example, the base layer sets the size of headings across the site.
+                The components layer gives a card title its own size. You can change
+                that title without changing headings elsewhere.
             </p>
 
             <p>
@@ -56,18 +48,16 @@ import HubCard from '../components/HubCard.astro';
                 Start here
             </h2>
 
-            <div class="hub-grid">
+            <div class="hub-grid hub-grid--fit">
                 <HubCard href="/learn/what-is-lscss/" title="1. What is LSCSS?">
                     <p>
-                        The front door. Understand what it is, why it exists,
-                        and what problems it solves.
+                        See how layers and component names organise a shared stylesheet.
                     </p>
                 </HubCard>
 
                 <HubCard href="/learn/principles/" title="2. Learn the principles">
                     <p>
-                        The non-negotiables. Ownership, layers, utilities,
-                        hacks, tokens, and calm CSS.
+                        Choose a layer, keep selectors shallow and reuse design tokens.
                     </p>
                 </HubCard>
 
@@ -84,7 +74,7 @@ import HubCard from '../components/HubCard.astro';
                 Common routes
             </h2>
 
-            <div class="hub-grid">
+            <div class="hub-grid hub-grid--fit">
                 <HubCard href="/apply/examples/" title="Show me examples">
                     <p>
                         Before and after code examples for real architectural problems.
@@ -110,7 +100,7 @@ import HubCard from '../components/HubCard.astro';
                 Team adoption
             </h2>
 
-            <div class="hub-grid">
+            <div class="hub-grid hub-grid--fit">
                 <HubCard href="/teams/adoption/" title="Adoption">
                     <p>
                         Introduce LSCSS without forcing a disruptive rewrite.
@@ -136,7 +126,7 @@ import HubCard from '../components/HubCard.astro';
                 Featured pages
             </h2>
 
-            <div class="hub-grid">
+            <div class="hub-grid hub-grid--fit">
                 <HubCard href="/apply/decision-trees/" title="Decision trees">
                     <p>Use practical rules before CSS choices become hard to unwind.</p>
                 </HubCard>

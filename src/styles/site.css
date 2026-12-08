@@ -20,6 +20,7 @@
 @import './layout/page.css' layer(layout);
 @import './layout/docs.css' layer(layout);
 
+@import './components/brand-mark.css' layer(components);
 @import './components/site-header.css' layer(components);
 @import './components/eyebrow.css' layer(components);
 @import './components/site-hero.css' layer(components);

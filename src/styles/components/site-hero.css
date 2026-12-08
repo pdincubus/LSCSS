@@ -41,6 +41,8 @@
 }
 
 .hero-actions {
+    --action-hover: light-dark(var(--c-cta-bg-hover), var(--c-indigo-700));
+
     display: flex;
     flex-wrap: wrap;
     gap: var(--space);
@@ -70,6 +72,10 @@
         transform var(--transition-s);
 }
 
+.hero-actions > a:hover {
+    transform: translateY(-2px);
+}
+
 .hero-actions > a:first-child {
     background: var(--c-cta-bg);
     color: var(--c-cta-text);
@@ -77,15 +83,14 @@
 }
 
 .hero-actions > a:first-child:hover {
-    background: var(--c-cta-bg-hover);
-    border-color: var(--c-cta-bg-hover);
+    background: var(--action-hover);
+    border-color: var(--action-hover);
     box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
 }
 
 .hero-actions > a:first-child:focus-visible {
-    background: var(--c-cta-bg-hover);
-    border-color: var(--c-cta-bg-hover);
+    background: var(--action-hover);
+    border-color: var(--action-hover);
 }
 
 .hero-actions > a:not(:first-child) {
@@ -99,7 +104,6 @@
     color: var(--c-cta-text);
     border-color: var(--c-cta-bg);
     box-shadow: var(--shadow-sm);
-    transform: translateY(-2px);
 }
 
 .hero-actions > a:not(:first-child):focus-visible {

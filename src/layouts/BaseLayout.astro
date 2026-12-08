@@ -1,4 +1,5 @@
 ---
+import BrandMark from '../components/BrandMark.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Umami from '../components/Umami.astro';
@@ -86,8 +87,7 @@ const organization = {
     '@type': 'Organization',
     '@id': organizationId,
     name: publisher.name,
-    url: publisher.url,
-    logo: new URL('/images/og-default.png', siteOrigin).href
+    url: publisher.url
 };
 
 const website = {
@@ -202,7 +202,10 @@ const structuredData = {
         <header class="site-header">
             <div class="page-shell">
                 <SiteNav>
-                    <a class="site-title" slot="brand" href="/">LSCSS</a>
+                    <a class="site-title" slot="brand" href="/">
+                        <BrandMark />
+                        LSCSS
+                    </a>
                 </SiteNav>
             </div>
         </header>

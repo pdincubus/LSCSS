@@ -1,0 +1,21 @@
+.brand-mark {
+    flex: none;
+}
+
+.brand-mark > :where(.outer) {
+    fill: light-dark(var(--c-indigo-700), var(--c-violet-300));
+}
+
+.brand-mark > :where(.middle) {
+    fill: light-dark(var(--c-violet-500), var(--c-violet-muted));
+}
+
+.brand-mark > :where(.inner) {
+    fill: light-dark(var(--c-berry-bright-light), var(--c-berry-bright-dark));
+}
+
+@media (forced-colors: active) {
+    .brand-mark > path {
+        fill: currentColor;
+    }
+}

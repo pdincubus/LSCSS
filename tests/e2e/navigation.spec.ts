@@ -1,5 +1,28 @@
 import { expect, test } from '@playwright/test';
 
+test('LSCSS home link and footer title share a decorative mark', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/learn/what-is-lscss/');
+
+    const home = page.getByRole('banner').getByRole('link', { name: 'LSCSS', exact: true });
+    const title = page.getByRole('contentinfo').locator('p.title');
+    await expect(title).toHaveText('LSCSS');
+
+    for (const brand of [home, title]) {
+        const mark = brand.locator('svg[aria-hidden="true"]');
+        await expect(mark).toHaveCSS('width', '24px');
+        await expect(mark).toHaveCSS('height', '24px');
+        await expect(mark.locator('path')).toHaveCount(3);
+    }
+
+    await page.keyboard.press('Tab');
+    await expect(home).toBeFocused();
+    await expect(home).toHaveCSS('outline-style', 'solid');
+    await expect(home).toHaveCSS('transition-duration', /^0s(?:, 0s)*$/);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL('/');
+});
+
 test('primary navigation opens documentation and breadcrumbs return home', async ({ page }) => {
     await page.goto('/');
 
@@ -21,7 +44,7 @@ test('primary navigation opens documentation and breadcrumbs return home', async
 
     await expect(page).toHaveURL('/');
     await expect(page.getByRole('heading', {
-        name: 'CSS architecture that stays calm under pressure',
+        name: 'Organise shared CSS with cascade layers',
         exact: true
     })).toBeVisible();
 });
@@ -52,6 +75,43 @@ test('mobile submenus support keyboard opening and Escape returns focus', async 
     await expect(submenu).toHaveAttribute('aria-expanded', 'false');
     await expect(primary).toBeHidden();
     await expect(menu).toBeFocused();
+});
+
+test('release history fits a narrow screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/versions/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const releases = page.locator('.release-list');
+    await expect(releases.locator('.release--current')).toHaveCount(1);
+    expect(await releases.evaluate((list) => list.scrollWidth <= list.clientWidth)).toBe(true);
+});
+
+test('homepage actions stay still with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    const actions = page.locator('.hero-actions > a');
+    await expect(actions).toHaveCount(2);
+    for (const action of await actions.all()) {
+        await action.hover();
+        await expect(action).toHaveCSS('transform', 'none');
+    }
+});
+
+test('guide cards identify linked titles and keep static headings plain', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/writing/guides/');
+
+    const link = page.locator('.hub-card > .link').first();
+    const title = link.getByRole('heading');
+    const staticTitle = page.locator('.hub-card--static').first().getByRole('heading');
+
+    await expect(title).toHaveCSS('text-decoration-line', 'underline');
+    await expect(staticTitle).toHaveCSS('text-decoration-line', 'none');
+    await link.focus();
+    await expect(title).toHaveCSS('transition-duration', /^0s(?:, 0s)*$/);
+    await expect(title).toHaveCSS('text-decoration-thickness', '3px');
 });
 
 test.describe('without JavaScript', () => {
