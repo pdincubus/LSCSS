@@ -72,6 +72,10 @@
         transform var(--transition-s);
 }
 
+.hero-actions > a:hover {
+    transform: translateY(-2px);
+}
+
 .hero-actions > a:first-child {
     background: var(--c-cta-bg);
     color: var(--c-cta-text);
@@ -82,7 +86,6 @@
     background: var(--action-hover);
     border-color: var(--action-hover);
     box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
 }
 
 .hero-actions > a:first-child:focus-visible {
@@ -101,7 +104,6 @@
     color: var(--c-cta-text);
     border-color: var(--c-cta-bg);
     box-shadow: var(--shadow-sm);
-    transform: translateY(-2px);
 }
 
 .hero-actions > a:not(:first-child):focus-visible {

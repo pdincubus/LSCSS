@@ -77,6 +77,28 @@ test('mobile submenus support keyboard opening and Escape returns focus', async 
     await expect(menu).toBeFocused();
 });
 
+test('release history fits a narrow screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/versions/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const releases = page.locator('.release-list');
+    await expect(releases.locator('.release--current')).toHaveCount(1);
+    expect(await releases.evaluate((list) => list.scrollWidth <= list.clientWidth)).toBe(true);
+});
+
+test('homepage actions stay still with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    const actions = page.locator('.hero-actions > a');
+    await expect(actions).toHaveCount(2);
+    for (const action of await actions.all()) {
+        await action.hover();
+        await expect(action).toHaveCSS('transform', 'none');
+    }
+});
+
 test('guide cards identify linked titles and keep static headings plain', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/writing/guides/');

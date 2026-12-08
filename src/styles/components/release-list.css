@@ -106,6 +106,7 @@
 
 .release > .changes > .list {
     display: grid;
+    overflow-wrap: anywhere;
     gap: var(--space-s);
     margin: 0;
     padding-inline-start: var(--space-m);
