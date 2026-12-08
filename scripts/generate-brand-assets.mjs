@@ -7,19 +7,38 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as fontkit from 'fontkit';
 import { Resvg } from '@resvg/resvg-js';
+import { brandPaths } from '../src/data/brandMark.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fontPath = join(root, 'public/fonts/space-grotesk-variable.woff2');
 const font = fontkit.openSync(fontPath);
 
+// Standalone SVGs need literal colours from the site's dark palette.
+const tokens = readFileSync(join(root, 'src/styles/settings/tokens.css'), 'utf8');
+
+function colour(name) {
+    const value = tokens.match(new RegExp(`--c-${name}:\\s*(hsl\\([^)]+\\))`))?.[1];
+    if (!value) {
+        throw new Error(`Missing HSL colour token --c-${name}`);
+    }
+    return value;
+}
+
 const colors = {
-    bgStart: 'hsl(222 35% 12%)',
-    bgEnd: 'hsl(222 47% 9%)',
-    heading: 'hsl(222 18% 96%)',
-    muted: 'hsl(222 10% 68%)',
-    accent: 'hsl(322 100% 66%)',
-    faviconBg: 'hsl(222 47% 11%)'
+    bgStart: colour('slate-900'),
+    bgEnd: colour('slate-950'),
+    heading: colour('mist-bright'),
+    muted: colour('mist-muted'),
+    faviconBg: colour('ink-900')
 };
+
+function brandMark(x, y, size) {
+    return `<g transform="translate(${x} ${y}) scale(${size / 20})">
+        ${pathMarkup(brandPaths.outer, colour('violet-300'))}
+        ${pathMarkup(brandPaths.middle, colour('violet-muted'))}
+        ${pathMarkup(brandPaths.inner, colour('berry-bright-dark'))}
+    </g>`;
+}
 
 /** Max wght axis on the variable font file */
 const WGHT_BOLD = 700;
@@ -54,8 +73,6 @@ function textToPath(text, x, baseline, fontSize, wght = WGHT_BOLD) {
     const parts = [];
     let minY = Infinity;
     let maxY = -Infinity;
-    let minX = Infinity;
-    let maxX = -Infinity;
 
     for (let i = 0; i < run.glyphs.length; i++) {
         const glyph = run.glyphs[i];
@@ -64,34 +81,21 @@ function textToPath(text, x, baseline, fontSize, wght = WGHT_BOLD) {
         const box = path.bbox;
         minY = Math.min(minY, box.minY);
         maxY = Math.max(maxY, box.maxY);
-        minX = Math.min(minX, box.minX);
-        maxX = Math.max(maxX, box.maxX);
         pen += run.positions[i].xAdvance * scale;
     }
 
     return {
         d: parts.join(''),
-        advanceWidth: pen - x,
-        bbox: { minX, minY, maxX, maxY }
+        centreY: (minY + maxY) / 2
     };
 }
 
-function round(value) {
-    return Math.round(value * 100) / 100;
-}
-
 function buildOgSvg() {
-    const wordmarkY = 280;
-    const ls = textToPath('LS', 80, wordmarkY, 72, WGHT_BOLD);
-    const css = textToPath('CSS', 80 + ls.advanceWidth, wordmarkY, 72, WGHT_BOLD);
+    const markSize = 64;
+    const wordmark = textToPath('LSCSS', 80 + markSize + 16, 280, 72, WGHT_BOLD);
+    const markY = Math.round(wordmark.centreY - markSize / 2);
     const subtitle = textToPath('Layered Semantic CSS', 80, 360, 32, WGHT_MEDIUM);
     const tagline = textToPath('Calm CSS architecture for real teams', 80, 420, 22, WGHT_REGULAR);
-
-    const underlineHeight = 6;
-    const underlineGap = 10;
-    const underlineY = round(ls.bbox.maxY + underlineGap);
-    const underlineX = 80;
-    const underlineWidth = round(ls.advanceWidth);
 
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle">
@@ -103,16 +107,8 @@ function buildOgSvg() {
         </linearGradient>
     </defs>
     <rect width="1200" height="630" fill="url(#bg)"/>
-    <rect
-        x="${underlineX}"
-        y="${underlineY}"
-        width="${underlineWidth}"
-        height="${underlineHeight}"
-        rx="3"
-        fill="${colors.accent}"
-    />
-    ${pathMarkup(ls.d, colors.heading, 4)}
-    ${pathMarkup(css.d, colors.heading, 4)}
+    ${brandMark(80, markY, markSize)}
+    ${pathMarkup(wordmark.d, colors.heading, 4)}
     ${pathMarkup(subtitle.d, colors.muted, 1.4)}
     ${pathMarkup(tagline.d, colors.muted, 1)}
 </svg>
@@ -120,60 +116,12 @@ function buildOgSvg() {
 }
 
 function buildFaviconSvg() {
-    const baseline = 20;
-    const centerX = 16;
-    const fontSize = 13;
-    const strokeWidth = 1.1;
-    const l = textToPath(
-        'L',
-        centerX - advanceWidth('L', fontSize, WGHT_BOLD) / 2,
-        baseline,
-        fontSize,
-        WGHT_BOLD
-    );
-
-    /*
-     * Match OG underline ratio (6px on 72px type). Align bar to ink box of L,
-     * expanded by half the stroke so it lines up with the rendered glyph edges.
-     */
-    const underlineHeight = round((6 / 72) * fontSize);
-    const underlineGap = 1.5;
-    const underlinePad = strokeWidth / 2;
-    const underlineY = round(l.bbox.maxY + underlineGap);
-    const underlineX = round(l.bbox.minX - underlinePad);
-    const underlineWidth = round(l.bbox.maxX - l.bbox.minX + strokeWidth);
-    const underlineRx = round(underlineHeight / 2);
-
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="LSCSS">
     <rect width="32" height="32" rx="7" fill="${colors.faviconBg}"/>
-    ${pathMarkup(l.d, colors.heading, strokeWidth)}
-    <rect
-        x="${underlineX}"
-        y="${underlineY}"
-        width="${underlineWidth}"
-        height="${underlineHeight}"
-        rx="${underlineRx}"
-        fill="${colors.accent}"
-    />
+    ${brandMark(4, 4, 24)}
 </svg>
 `;
-}
-
-/**
- * @param {string} text
- * @param {number} fontSize
- * @param {number} wght
- */
-function advanceWidth(text, fontSize, wght) {
-    const run = font.layout(text, { wght });
-    let units = 0;
-
-    for (const pos of run.positions) {
-        units += pos.xAdvance || 0;
-    }
-
-    return units * (fontSize / font.unitsPerEm);
 }
 
 function renderPng(svg, outPath, width) {

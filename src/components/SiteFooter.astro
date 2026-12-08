@@ -1,5 +1,6 @@
 ---
 import { siteNavSections, isSitePathCurrent } from '../data/nav';
+import BrandMark from './BrandMark.astro';
 
 const currentPath = Astro.url.pathname;
 
@@ -12,6 +13,7 @@ const year = new Date().getFullYear();
     <div class="page-shell inner">
         <div class="intro">
             <p class="title">
+                <BrandMark />
                 LSCSS
             </p>
 

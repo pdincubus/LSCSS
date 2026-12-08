@@ -17,6 +17,9 @@
 }
 
 .site-footer .intro > .title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
     margin: 0 0 var(--space-s);
     color: var(--c-heading);
     font-size: var(--fs-xl);

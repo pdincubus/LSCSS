@@ -1,5 +1,28 @@
 import { expect, test } from '@playwright/test';
 
+test('LSCSS home link and footer title share a decorative mark', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/learn/what-is-lscss/');
+
+    const home = page.getByRole('banner').getByRole('link', { name: 'LSCSS', exact: true });
+    const title = page.getByRole('contentinfo').locator('p.title');
+    await expect(title).toHaveText('LSCSS');
+
+    for (const brand of [home, title]) {
+        const mark = brand.locator('svg[aria-hidden="true"]');
+        await expect(mark).toHaveCSS('width', '24px');
+        await expect(mark).toHaveCSS('height', '24px');
+        await expect(mark.locator('path')).toHaveCount(3);
+    }
+
+    await page.keyboard.press('Tab');
+    await expect(home).toBeFocused();
+    await expect(home).toHaveCSS('outline-style', 'solid');
+    await expect(home).toHaveCSS('transition-duration', /^0s(?:, 0s)*$/);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL('/');
+});
+
 test('primary navigation opens documentation and breadcrumbs return home', async ({ page }) => {
     await page.goto('/');
 
