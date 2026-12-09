@@ -21,9 +21,24 @@ export interface LscssVersion {
 
 export const versions: LscssVersion[] = [
     {
+        version: '1.1.8',
+        label: '1.1.8',
+        status: 'current',
+        href: '/versions/',
+        description:
+            'Navigation links are easier to follow with a keyboard, and card highlights show where you can click.',
+        releasedAt: '2026-12-09',
+        changed: [
+            'Links in the main menu, documentation sidebar and in-page navigation now show an underline on hover and keyboard focus. Focus outlines stay visible at the edges of scrolling lists.',
+            'Long menus scroll to keep the focused link in view on short screens. Tabbing out of the mobile menu closes it and leaves focus on the next page link.',
+            'Cards that open a page highlight the whole card. On cards with separate links, each link highlights individually.',
+            'With reduced motion enabled, navigation and card links change state immediately.'
+        ]
+    },
+    {
         version: '1.1.7',
         label: '1.1.7',
-        status: 'current',
+        status: 'archived',
         href: '/versions/',
         description:
             'Links in the documentation are easier to spot on hover and when tabbing through a page.',

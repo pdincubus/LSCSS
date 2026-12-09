@@ -95,12 +95,15 @@
     color: var(--c-text);
     font-size: var(--fs-s);
     font-weight: var(--fw-medium);
-    text-decoration: none;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
 }
 
-.site-nav .nav-list a:hover {
+.site-nav .nav-list a:hover,
+.site-nav .nav-list a:focus-visible {
     background: var(--c-surface-alt);
     color: var(--c-link);
+    text-decoration-color: currentColor;
 }
 
 .site-nav .nav-list a[aria-current='page'],
@@ -129,9 +132,27 @@
     color: var(--c-text-muted);
 }
 
-.site-nav .sub-toggle:hover {
+.menu-toggle,
+.site-nav .sub-toggle {
+    transition:
+        color var(--transition-s),
+        background-color var(--transition-s),
+        border-color var(--transition-s);
+}
+
+.menu-toggle:is(:hover, :focus-visible),
+.site-nav .sub-toggle:is(:hover, :focus-visible) {
     color: var(--c-link);
-    background: var(--c-surface-alt);
+    background-color: var(--c-surface-alt);
+    border: var(--border-m) solid currentColor;
+}
+
+@media (forced-colors: active) {
+    /* The outer two bars are shadows, which forced colours normally removes. */
+    .menu-toggle::before {
+        forced-color-adjust: none;
+        color: ButtonText;
+    }
 }
 
 /* Chevron — drawn so rotation reads as open / closed without SVG. */
@@ -175,6 +196,9 @@
         inset-block-start: 100%;
         inset-inline-end: 0;
         min-inline-size: 14rem;
+        max-block-size: calc(100dvh - var(--site-header-offset));
+        overflow-y: auto;
+        scroll-padding-block: var(--space-2xs);
         padding: var(--space-2xs);
         background: var(--c-surface);
         border: var(--border-s) solid var(--c-border);
@@ -202,7 +226,8 @@
     .site-header > .page-shell {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: auto auto;
+        grid-template-rows: auto minmax(0, 1fr);
+        max-block-size: 100dvh;
         align-items: center;
         column-gap: var(--space);
         row-gap: 0;
@@ -223,6 +248,7 @@
     .site-header > .page-shell > .site-nav {
         grid-column: 1 / -1;
         grid-row: 2;
+        align-self: stretch;
     }
 
     .menu-toggle {
@@ -231,7 +257,9 @@
 
     .site-nav {
         display: none;
-        padding-block: var(--space-s);
+        overflow-y: auto;
+        scroll-padding-block: var(--space-2xs);
+        padding: var(--space-s) var(--space-2xs);
     }
 
     .site-header.is_nav_open .site-nav {

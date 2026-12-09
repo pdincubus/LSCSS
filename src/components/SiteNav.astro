@@ -91,6 +91,9 @@ const isInSection = (section: SiteNavSection) => {
         function setOpen(open) {
             header.classList.toggle('is_nav_open', open);
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (!open) {
+                closeAllSubs(null);
+            }
         }
 
         function syncLayout() {
@@ -138,27 +141,32 @@ const isInSection = (section: SiteNavSection) => {
             }
             const willOpen = !header.classList.contains('is_nav_open');
             setOpen(willOpen);
-            if (!willOpen) {
-                closeAllSubs(null);
-            }
         });
 
-        nav.addEventListener('click', function (event) {
-            if (!isMobileNav() || !header.classList.contains('is_nav_open')) {
+        document.addEventListener('click', function (event) {
+            const target = event.target;
+            if (!header.classList.contains('is_nav_open') || !(target instanceof Element)) {
                 return;
             }
-            const target = event.target;
-            if (target instanceof HTMLAnchorElement) {
-                closeAllSubs(null);
+            if (!header.contains(target) || nav.contains(target.closest('a'))) {
                 setOpen(false);
             }
         });
 
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && header.classList.contains('is_nav_open')) {
-                closeAllSubs(null);
+            if (!header.classList.contains('is_nav_open')) {
+                return;
+            }
+            if (event.key === 'Escape') {
                 setOpen(false);
                 toggle.focus();
+            } else if (event.key === 'Tab') {
+                // Let Tab move focus before checking whether it left the header.
+                requestAnimationFrame(function () {
+                    if (!header.contains(document.activeElement)) {
+                        setOpen(false);
+                    }
+                });
             }
         });
 
