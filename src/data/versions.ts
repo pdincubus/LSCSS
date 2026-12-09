@@ -21,9 +21,23 @@ export interface LscssVersion {
 
 export const versions: LscssVersion[] = [
     {
+        version: '1.1.7',
+        label: '1.1.7',
+        status: 'current',
+        href: '/versions/',
+        description:
+            'Links in the documentation are easier to spot on hover and when tabbing through a page.',
+        releasedAt: '2026-12-09',
+        changed: [
+            'Content links change to the body text colour and their underline thickens from 1px to 3px. Text and underline ease back when the pointer or focus leaves the link.',
+            'Keyboard focus has an immediate outline. With reduced motion enabled, the colour and underline also change immediately.',
+            'Linked code labels now follow the same colour changes as ordinary text links.'
+        ]
+    },
+    {
         version: '1.1.6',
         label: '1.1.6',
-        status: 'current',
+        status: 'archived',
         href: '/versions/',
         description:
             'The native CSS radar now recommends cross-document view transitions for optional page navigation effects. The guides add examples for short headings and video playback.',

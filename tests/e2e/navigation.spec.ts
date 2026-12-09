@@ -99,6 +99,49 @@ test('homepage actions stay still with reduced motion', async ({ page }) => {
     }
 });
 
+test('content link underlines transition on hover and return to rest', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/apply/native-css/');
+
+    const link = page.locator('.summary-note').getByRole('link', { name: 'Baseline', exact: true });
+    await expect(link).toHaveCSS('text-decoration-thickness', '1px');
+    const finishedThicknesses = await link.evaluateHandle(anchor => {
+        const values: string[] = [];
+        anchor.addEventListener('transitionend', event => {
+            if (event instanceof TransitionEvent && event.propertyName === 'text-decoration-thickness') {
+                values.push(getComputedStyle(anchor).textDecorationThickness);
+            }
+        });
+        return values;
+    });
+
+    await link.hover();
+    await expect.poll(() => finishedThicknesses.jsonValue()).toEqual(['3px']);
+    await page.mouse.move(0, 0);
+    await expect.poll(() => finishedThicknesses.jsonValue()).toEqual(['3px', '1px']);
+});
+
+test('content links gain a heavier underline on hover and keyboard focus', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/apply/browser-support/');
+
+    const startingStyle = page.getByRole('link', { name: '@starting-style', exact: true });
+    const transition = page.getByRole('link', { name: 'transition-behavior', exact: true });
+
+    await expect(startingStyle).toHaveCSS('text-decoration-line', 'underline');
+    await expect(startingStyle).toHaveCSS('text-decoration-thickness', '1px');
+    await startingStyle.hover();
+    await expect(startingStyle).toHaveCSS('text-decoration-thickness', '3px');
+    await expect(startingStyle).toHaveCSS('transition-duration', /^0s(?:, 0s)*$/);
+
+    await startingStyle.press('Tab');
+    await expect(transition).toBeFocused();
+    await expect(transition).toHaveCSS('text-decoration-thickness', '3px');
+    await expect(transition).toHaveCSS('outline-style', 'solid');
+    const focusColour = await transition.evaluate(link => getComputedStyle(link).color);
+    await expect(transition.locator('code')).toHaveCSS('color', focusColour);
+});
+
 test('guide cards identify linked titles and keep static headings plain', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/writing/guides/');
