@@ -244,6 +244,12 @@
     );
 }
 
+@media (--reduced-motion) {
+    :root {
+        --transition-s: 0s;
+    }
+}
+
 /*
  * Mobile font scale. Anchored to a 14px floor (--fs-2xs); the rest of the ladder
  * steps down proportionally so the ratios that drive headings, body, and

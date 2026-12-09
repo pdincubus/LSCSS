@@ -18,11 +18,13 @@
     border-radius: var(--br-round);
     font-size: var(--fs-s);
     font-weight: var(--fw-medium);
-    text-decoration: none;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
     transition:
-        background var(--transition-s),
+        background-color var(--transition-s),
         border-color var(--transition-s),
-        color var(--transition-s);
+        color var(--transition-s),
+        text-decoration-color var(--transition-s);
 }
 
 .section-nav a:hover,
@@ -30,6 +32,7 @@
     background: var(--c-accent-soft);
     border-color: var(--c-accent);
     color: var(--c-on-accent-soft);
+    text-decoration-color: currentColor;
 }
 
 @media (--mobile) {
@@ -44,5 +47,12 @@
     .section-nav a {
         flex: 0 0 auto;
         scroll-snap-align: start;
+    }
+
+    .section-nav a:focus-visible {
+        outline-color: var(--c-on-accent-soft);
+        outline-offset: calc(-1 * var(--space-2xs));
+        /* Apply the contrasting fill in the same frame as the inset ring. */
+        transition-property: border-color, text-decoration-color;
     }
 }

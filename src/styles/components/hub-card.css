@@ -22,8 +22,7 @@
     transition: border-color var(--transition-s), box-shadow var(--transition-s);
 }
 
-.hub-card:hover,
-.hub-card:focus-within {
+.hub-card:has(> .link:is(:hover, :focus-visible)) {
     border-color: var(--c-link);
     box-shadow: var(--shadow-sm);
 }
@@ -98,10 +97,4 @@
 .hub-card > .link:focus-visible .cta {
     color: var(--c-link-hover);
     text-decoration-thickness: 3px;
-}
-
-@media (--reduced-motion) {
-    .hub-card {
-        --transition-s: 0s;
-    }
 }

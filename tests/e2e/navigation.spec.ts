@@ -49,6 +49,74 @@ test('primary navigation opens documentation and breadcrumbs return home', async
     })).toBeVisible();
 });
 
+test('primary links reveal an underline on hover and keyboard focus', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/learn/what-is-lscss/');
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    const mobileMenu = await menu.isVisible();
+    if (mobileMenu) {
+        await menu.press('Enter');
+    }
+
+    const nav = page.getByRole('navigation', { name: 'Primary', exact: true });
+    const learn = nav.getByRole('link', { name: 'Learn', exact: true });
+    await learn.hover();
+    await expect(learn).toHaveCSS('text-decoration-line', 'underline');
+    await expect(learn).toHaveCSS('text-decoration-color', await learn.evaluate(a => getComputedStyle(a).color));
+
+    await page.mouse.move(0, 0);
+    const beforeNav = mobileMenu ? menu : page.getByRole('banner').getByRole('link', { name: 'LSCSS' });
+    await beforeNav.press('Tab');
+    await expect(learn).toBeFocused();
+    await expect(learn).toHaveCSS('outline-style', 'solid');
+    await expect(learn).toHaveCSS('text-decoration-line', 'underline');
+    await expect(learn).toHaveCSS('text-decoration-color', await learn.evaluate(a => getComputedStyle(a).color));
+});
+
+test('tabbing through and out of a long submenu keeps focus visible on short screens', async ({ page, isMobile }) => {
+    await page.setViewportSize({ width: isMobile ? 740 : 1280, height: isMobile ? 390 : 650 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    const nav = page.getByRole('navigation', { name: 'Primary', exact: true });
+    if (isMobile) {
+        await page.getByRole('button', { name: 'Menu', exact: true }).press('Enter');
+        await nav.getByRole('button', { name: 'Apply submenu' }).press('Enter');
+    } else {
+        await nav.getByRole('link', { name: 'Apply', exact: true }).focus();
+    }
+
+    const apply = nav.locator('.item').filter({ has: page.getByRole('link', { name: 'Apply', exact: true }) });
+    const links = apply.locator('ul a');
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+        await page.keyboard.press('Tab');
+        await expect(link).toBeFocused();
+        await expect(link).toBeInViewport({ ratio: 1 });
+    }
+
+    await nav.getByRole('link', { name: 'Search', exact: true }).press('Tab');
+    const start = page.getByRole('link', { name: 'Start here', exact: true });
+    await expect(start).toBeFocused();
+    if (isMobile) {
+        await expect(nav).toBeHidden();
+        await expect(page.getByRole('button', { name: 'Menu', exact: true })).toHaveAttribute('aria-expanded', 'false');
+    }
+    await expect(start).toBeInViewport({ ratio: 1 });
+    expect(await start.evaluate(link => {
+        const rect = link.getBoundingClientRect();
+        return link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    })).toBe(true);
+});
+
+test('a visible page link can be clicked while the mobile menu is open', async ({ page }) => {
+    await page.setViewportSize({ width: 740, height: 1000 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    await page.getByRole('link', { name: 'Start here', exact: true }).click();
+    await expect(page).toHaveURL('/learn/what-is-lscss/');
+});
+
 test('mobile submenus support keyboard opening and Escape returns focus', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
@@ -148,7 +216,11 @@ test('guide cards identify linked titles and keep static headings plain', async 
 
     const link = page.locator('.hub-card > .link').first();
     const title = link.getByRole('heading');
-    const staticTitle = page.locator('.hub-card--static').first().getByRole('heading');
+    const staticCard = page.locator('.hub-card--static').first();
+    const staticTitle = staticCard.getByRole('heading');
+    const restingBorder = await staticCard.evaluate(card => getComputedStyle(card).borderTopColor);
+    await staticTitle.hover();
+    await expect(staticCard).toHaveCSS('border-top-color', restingBorder);
 
     await expect(title).toHaveCSS('text-decoration-line', 'underline');
     await expect(staticTitle).toHaveCSS('text-decoration-line', 'none');
