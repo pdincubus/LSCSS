@@ -61,6 +61,10 @@ export const nativeCssSources = {
         label: 'MDN light-dark()',
         href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark'
     },
+    webdxLightDark: {
+        label: 'WebDX light-dark() colour support',
+        href: 'https://web-platform-dx.github.io/web-features-explorer/features/light-dark/'
+    },
     mdnCustomMedia: {
         label: 'MDN @custom-media',
         href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@custom-media'
@@ -68,6 +72,10 @@ export const nativeCssSources = {
     mdnNesting: {
         label: 'MDN CSS nesting',
         href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting'
+    },
+    webdxNesting: {
+        label: 'WebDX nesting support',
+        href: 'https://web-platform-dx.github.io/web-features-explorer/features/nesting/'
     },
     mdnHas: {
         label: 'MDN :has()',
@@ -128,6 +136,14 @@ export const nativeCssSources = {
     mdnViewTransitionRule: {
         label: 'MDN @view-transition',
         href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition'
+    },
+    bcdViewTransitionRule: {
+        label: 'MDN @view-transition compatibility data',
+        href: 'https://github.com/mdn/browser-compat-data/blob/main/css/at-rules/view-transition.json'
+    },
+    firefox162: {
+        label: 'Firefox 162 release notes',
+        href: 'https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/162#dom'
     },
     mdnFieldSizing: {
         label: 'MDN field-sizing',
@@ -326,15 +342,15 @@ export const nativeCssFeatures: NativeCssFeature[] = [
         name: 'Scheme-aware token values',
         code: 'light-dark()',
         group: 'use-now',
-        summary: 'A concise way to make semantic tokens resolve across light and dark schemes.',
-        supportLabel: 'Project target dependent',
+        summary: 'Selects a semantic token’s light or dark colour according to the active colour scheme.',
+        supportLabel: 'Baseline widely available for colours since 13 November 2026',
         deliveryMode: 'Native CSS',
         recommendation:
             'Use inside semantic tokens when your browserslist supports it, paired with an explicit color-scheme.',
         fallback:
             'Use explicit theme overrides or a build transform if older targets cannot parse the function.',
-        lastReviewed: '2026-07-01',
-        sources: ['mdnLightDark', 'browserslist']
+        lastReviewed: '2026-12-09',
+        sources: ['webdxLightDark', 'mdnLightDark']
     },
     {
         name: 'Custom media queries',
@@ -354,14 +370,14 @@ export const nativeCssFeatures: NativeCssFeature[] = [
         name: 'CSS nesting',
         group: 'use-with-care',
         summary: 'Good for grouping related rules, risky when it recreates deep selector chains.',
-        supportLabel: 'Project target dependent',
+        supportLabel: 'Baseline widely available since 11 June 2026',
         deliveryMode: 'Native or build transform',
         recommendation:
             'Allow shallow nesting only when it improves ownership; do not nest your way around unclear architecture.',
         fallback:
             'Write flat selectors, which remain the easiest code to review in LSCSS.',
-        lastReviewed: '2026-07-01',
-        sources: ['baseline', 'mdnNesting']
+        lastReviewed: '2026-12-09',
+        sources: ['webdxNesting', 'mdnNesting']
     },
     {
         name: 'Relational selectors',
@@ -533,16 +549,16 @@ export const nativeCssFeatures: NativeCssFeature[] = [
     {
         name: 'Cross-document view transitions',
         code: '@view-transition',
-        group: 'watch-list',
+        group: 'use-with-care',
         summary: 'Adds visual continuity between separate documents during navigation.',
-        supportLabel: 'Limited availability',
+        supportLabel: 'Chrome and Edge 126+, Firefox 162+, Safari 18.2+',
         deliveryMode: 'Progressive CSS enhancement',
         recommendation:
-            'Opt in eligible same-origin pages only where navigation remains complete without a transition. Respect reduced motion on both pages.',
+            'Opt in on both the outgoing and incoming pages for same-origin navigation. Respect reduced motion on both pages.',
         fallback:
             'Ordinary document navigation.',
-        lastReviewed: '2026-10-04',
-        sources: ['mdnViewTransitionRule', 'mdnViewTransitions']
+        lastReviewed: '2026-12-09',
+        sources: ['firefox162', 'bcdViewTransitionRule', 'mdnViewTransitionRule']
     },
     {
         name: 'Custom-property style queries',

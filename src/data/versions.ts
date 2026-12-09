@@ -21,9 +21,24 @@ export interface LscssVersion {
 
 export const versions: LscssVersion[] = [
     {
+        version: '1.1.6',
+        label: '1.1.6',
+        status: 'current',
+        href: '/versions/',
+        description:
+            'The native CSS radar now recommends cross-document view transitions for optional page navigation effects. The guides add examples for short headings and video playback.',
+        releasedAt: '2026-12-09',
+        changed: [
+            'Moved cross-document view transitions to Use with care after Firefox 162 added support. Both pages must opt in, respect reduced motion and work with ordinary navigation.',
+            'Updated the radar to show that colour values in light-dark() and native CSS nesting are Baseline Widely available. Image values in light-dark() remain Newly available.',
+            'Clarified that Firefox supports @custom-media behind a preference. Every CSS delivery path still needs to expand named breakpoints into ordinary media queries.',
+            'Added a text-wrap: balance example for short headings and a video caption example that uses :playing and :paused with native playback controls.'
+        ]
+    },
+    {
         version: '1.1.5',
         label: '1.1.5',
-        status: 'current',
+        status: 'archived',
         href: '/versions/',
         description:
             'The new LSCSS logo uses three nested Ls to represent cascade layers. The homepage now explains how those layers work together.',

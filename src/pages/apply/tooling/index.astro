@@ -105,15 +105,10 @@ const avoidExample = `.product-card {
         </p>
 
         <p>
-            Authors write <code>@custom-media</code> in the settings layer; the build
-            emits normal <code>@media</code> rules browsers understand. No major engine
-            ships custom media natively yet—when the build step is worth the cost, and
-            how it fits browserslist, is covered under
+            Define <code>@custom-media</code> aliases in the settings layer. No
+            major browser enables them by default, so every CSS delivery path must
+            expand them into ordinary <code>@media</code> rules. See{' '}
             <a href="/apply/browser-support/#custom-media">Custom media queries and the build step</a>.
-        </p>
-        <p>
-            Compatibility caveat: do not ship CSS that still contains
-            <code>@media (--name)</code> if any delivery path skipped the expand step.
         </p>
 
         <CodeExample code={mediaQueryUsageExample} />
