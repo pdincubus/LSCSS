@@ -372,21 +372,20 @@ Progressive = enhanced path + documented fallback. Not used = off the table.
         </p>
 
         <p>
-            <strong>No major browser implements <code>@custom-media</code> yet.</strong>{' '}
-            What ships in production is ordinary <code>@media</code> after your build
-            expands the aliases (PostCSS, Lightning CSS, or equivalent). You cannot
-            paste custom-media syntax into a stylesheet that reaches the browser
-            without that transform—unlike cascade layers or <code>:is()</code>, there
-            is no progressive runtime fallback.
+            No major browser enables <code>@custom-media</code> by default.
+            Firefox supports it behind an{' '}
+            <a href="https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Experimental_features#custom-media_at-rule">experimental preference</a>.
+            Use PostCSS, Lightning CSS or an equivalent build step to expand the
+            aliases into ordinary <code>@media</code> rules.
         </p>
 
         <CodeExample code={customMediaExample} language="css" />
 
         <p>
-            The tradeoff is explicit: every path that produces CSS must run the expand
-            step—local dev, CI, preview, and any CMS or micro-frontend that might
-            inject styles. If one pipeline skips the build while the rest of the repo
-            uses <code>@media (--tablet)</code>, that CSS will not parse.
+            Run the transform on every CSS delivery path, including local development,
+            CI, preview and styles injected by a CMS or micro-frontend. If a browser
+            receives an unexpanded <code>@media (--tablet)</code> query, the styles
+            inside it will only apply if the browser recognises that alias.
         </p>
 
         <h3>When the build step is worth it</h3>

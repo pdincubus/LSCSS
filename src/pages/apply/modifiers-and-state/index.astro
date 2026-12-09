@@ -37,6 +37,16 @@ const stateExample = `.is_active {}
 .is_expanded {}
 .is_loading {}`;
 
+const mediaStateExample = `@layer components {
+    .media-player > video:playing + figcaption {
+        font-weight: var(--fw-semibold);
+    }
+
+    .media-player > video:paused + figcaption {
+        font-weight: var(--fw-regular);
+    }
+}`;
+
 const conditionExample = `.has_error {}
 .has_results {}
 .has_child {}
@@ -196,6 +206,24 @@ const avoidExample = `/* Avoid unclear state names */
         <p>
             State should stay visible and explicit. Do not hide behaviour inside
             deep selectors and make debugging harder than necessary.
+        </p>
+
+        <h3>Style native playback state</h3>
+
+        <p>
+            In a <code>figure</code> with the class <code>media-player</code>, give the
+            video native controls and place the <code>figcaption</code> immediately
+            after the closing <code>&lt;/video&gt;</code> tag.
+            The browser tracks playback, so CSS can emphasise the caption while
+            the video plays without JavaScript maintaining an <code>.is_playing</code> class.
+        </p>
+
+        <CodeExample code={mediaStateExample} />
+
+        <p>
+            The native controls work even when the browser ignores these selectors.{' '}
+            <a href="https://web-platform-dx.github.io/web-features-explorer/features/media-pseudos/">Media playback pseudo-classes</a>{' '}
+            reached Baseline Newly available in November 2026.
         </p>
     </section>
 

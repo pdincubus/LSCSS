@@ -42,6 +42,7 @@ const typographyExample = `@layer base {
     h3 {
         font-family: var(--ff);
         line-height: 1.1;
+        text-wrap: balance;
     }
 
     a {
@@ -206,6 +207,13 @@ const avoidExample = `.product-card h2 {
         </p>
 
         <CodeExample code={typographyExample} />
+
+        <p>
+            On short headings, <code>text-wrap: balance</code> shares words more
+            evenly across lines. Browsers that ignore the declaration use ordinary
+            wrapping. Balanced wrapping became widely available in November 2026.{' '}
+            <a href="https://web-platform-dx.github.io/web-features-explorer/features/text-wrap-balance/">Check balanced wrapping support</a>.
+        </p>
     </section>
 
     <section class="content-block">
