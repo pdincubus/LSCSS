@@ -62,15 +62,24 @@ li:not([class]) > ol:not([class]) {
 
 a {
     color: var(--c-link);
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--border-s);
     text-underline-offset: 0.2em;
     transition:
         color var(--transition-s),
-        text-decoration-color var(--transition-s);
+        text-decoration-color var(--transition-s),
+        text-decoration-thickness var(--transition-s);
 }
 
-a:hover {
-    color: var(--c-link-hover);
+a:hover,
+a:focus-visible {
+    color: var(--c-text);
+    text-decoration-thickness: var(--border-l);
+}
+
+@media (--reduced-motion) {
+    a {
+        transition: none;
+    }
 }
 
 strong,

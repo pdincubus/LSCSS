@@ -18,6 +18,10 @@ samp {
     background: var(--c-code-bg);
 }
 
+a > code {
+    color: inherit;
+}
+
 pre {
     margin-block: var(--space);
     padding: var(--space-m);
